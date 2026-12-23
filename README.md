@@ -93,7 +93,7 @@ Each theme doubles as a worked example of part of onon's theme API (its header c
 
 ## Installation
 
-These themes require **onon 0.14.19** (or latest `main`), which adds theme subdirectories, shader detection, tab/hover/document/stretch/press motion and `link_preview` padding.
+These themes require **onon 0.15.0** or later, which adds the note icons, page cursor and selection styles they use.
 
 <details open>
 <summary><strong>Linux &amp; macOS</strong></summary>
