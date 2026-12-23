@@ -81,6 +81,13 @@ local function bleeding_loader(canvas, box, state)
   canvas:rect(cx - 30, top - 2, 60, 2, "accent/60", 1)
 end
 
+-- The mark of a note: a drop of blood, wet with light.
+local function blood_drop(canvas, box, state)
+  local w = box.w
+  canvas:fill(drop(canvas:path(), 0.5 * w, 0.66 * w, 0.31 * w), "accent")
+  canvas:stroke("M32%,66% C32%,76% 38%,83% 46%,85%", "#ffffff/60", 0.07 * w)
+end
+
 -- Shapes ----------------------------------------------------------------------
 
 -- Panels with their corners cut, like a gothic window's frame.
@@ -227,6 +234,7 @@ local theme = {
     page = { shadow = "0 0 0 1 #000000/50, 0 10 30 0 #4a000c/45" },
     loader = { fill = "accent", draw = bleeding_loader },
     autoscroll_marker = { fill = "#170c0fe0", border = { width = 1.5, color = "accent" } },
+    note_mark = { width = 11, draw = blood_drop },
 
     -- Tabs: coffins floating over the page, as the status bar's are, the
     -- tab shown glowing, with blood running from its lid.
