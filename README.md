@@ -40,7 +40,7 @@ Eight themes exploring palettes, Lua shape functions, custom draw hooks, liquid 
     <td width="50%" align="center" valign="top">
       <img src="https://ononreader.com/screenshots/themes/glass.png" alt="glass theme on the EHT M87* paper" width="100%" />
       <br />
-      <sub><strong><a href="./themes/glass/glass.lua">glass</a></strong> · <a href="./themes/glass/glass.glsl">shader</a> · <a href="./themes/glass/glass-selected.glsl">selection shader</a><br />Frosted, translucent panes with lens-bent rims, a rim-lit bead of glass for the selection and liquid spring motion. <code>:colors alt</code> shifts to night glass.</sub>
+      <sub><strong><a href="./themes/glass/glass.lua">glass</a></strong> · <a href="./themes/glass/glass.glsl">shader</a> · <a href="./themes/glass/glass-selected.glsl">selection shader</a> · <a href="./themes/glass/glass-cursor.glsl">cursor shader</a><br />Frosted, translucent panes with lens-bent rims, a rim-lit bead of glass for the selection and liquid spring motion. <code>:colors alt</code> shifts to night glass.</sub>
     </td>
   </tr>
   <tr>
@@ -85,7 +85,7 @@ Each theme doubles as a worked example of part of onon's theme API (its header c
 | [`brutalist`](./themes/brutalist/brutalist.lua) | Full inversion, pages included | Unblurred offset shadows, per-side borders, fixed vs palette colours, a stamped note mark, stepping motion, halftone shader |
 | [`forest-rain`](./themes/forest-rain/forest-rain.lua) | Dark pages read by the fire | Animated raindrop window shader, leaf-cut SVG hints, `canvas:path()` raindrops, puddle loader & fallen-leaf note mark, falling motion |
 | [`gameboy`](./themes/gameboy/gameboy.lua) | Pages on the 4-green LCD | Fixed 4-colour palette, Lua shape functions for pixel corners, bitmap pixel-art loader & speech-box note mark, ordered-dither shader |
-| [`glass`](./themes/glass/glass.lua) | Frosted night glass | Translucent fills, shared spring & stretch motion, reduced-motion crossfades, a glass bubble for notes, lens-refraction & bead selection shaders |
+| [`glass`](./themes/glass/glass.lua) | Frosted night glass | Translucent fills, shared spring & stretch motion, reduced-motion crossfades, a glass bubble for notes, lens-refraction, bead selection & clear cursor shaders |
 | [`manuscript`](./themes/manuscript/manuscript.lua) | Sepia lamplight pages | Lua-computed torn edges, strokes, a quill for notes, serif font styling, wiping underline selection, vellum fibre shader |
 | [`phosphor`](./themes/phosphor/phosphor.lua) | Pages burned into phosphor green | Monospace fonts, block cursor element, `canvas:text` draw functions, a terminal prompt for notes, motion disabled, CRT bloom & flicker shader |
 | [`synthwave`](./themes/synthwave/synthwave.lua) | Cyan accent on violet pages | Layered neon shadows, Lua-mixed gradient rules, overshooting bezier & spring easings, animated sunset loader & a little sun for notes, VHS shader |
@@ -134,7 +134,7 @@ Toggle each theme's alternate colour mode with `Ctrl-R` (or `:colors alt`).
 
 ### Experimental GLSL shaders
 
-Every theme includes a matching `.glsl` shader for its menus, status pill, tabs and link previews (`glass` adds a second shader for its selected row and tab). Shaders are experimental in onon — enable them in `config.lua` and restart:
+Every theme includes a matching `.glsl` shader for its menus, status pill, tabs and link previews (`glass` adds one for its selected row and tab, link hints and note marks, and one for the cursor on the page). Shaders are experimental in onon — enable them in `config.lua` and restart:
 
 ```lua
 onon.options.shaders = true

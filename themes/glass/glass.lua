@@ -12,7 +12,9 @@
 -- glass.glsl, beside this file: what is behind each pane, softened, what
 -- lies further in drawn out to its rim as by a lens, its colours drifting
 -- apart there, and a thin highlight along the top. The selection draws
--- glass-selected.glsl, the same glass catching light all round its edge.
+-- glass-selected.glsl, the same glass catching light all round its edge,
+-- as notes' marks do, and the cursor on the page glass-cursor.glsl, clear
+-- enough to read through.
 -- Their fills are thinner then, tinting the shader rather than standing
 -- in for it.
 --
@@ -54,6 +56,14 @@ local bubble = "M50%,0 C78%,0 100%,18% 100%,43% C100%,68% 78%,86% 50%,86% C44%,8
 local function glint(canvas, box, state)
   canvas:default()
   canvas:fill("M50%,9% C68%,9% 82%,18% 86%,31% C76%,23% 64%,20% 50%,20% C36%,20% 24%,23% 14%,31% C18%,18% 32%,9% 50%,9% Z", "#ffffff/60")
+end
+
+-- The mark with shaders on, a bead of glass: lines of writing in it.
+local function writing(canvas, box, state)
+  canvas:default()
+  local h = math.max(1, box.h * 0.09)
+  canvas:rect(box.w * 0.27, box.h * 0.36, box.w * 0.46, h, "foreground/75", h / 2)
+  canvas:rect(box.w * 0.27, box.h * 0.55, box.w * 0.30, h, "foreground/75", h / 2)
 end
 
 -- The glass's one motion: how everything moves, and how far what a choice
@@ -182,6 +192,7 @@ local theme = {
     prompt = { text = "accent" },
     cursor = { fill = "accent", width = 2, radius = 1 },
     input_selection = { fill = "accent/25", radius = 3 },
+    page_cursor = { radius = 3, fill = "accent/35", border = { width = 1, color = "accent/60" } },
     -- Text fields, buttons and check boxes in plugins' views.
     input = { radius = 10, fill = "background/40", border = { width = 1, color = "foreground/15" } },
     input_focused = { border = { width = 1, color = "accent/70" }, shadow = "0 0 0 3 accent/20" },
@@ -278,6 +289,25 @@ if onon.options.shaders then
   e.hint.shadow = "0 4 12 0 shadow/25, 0 1 3 0 shadow/18"
   e.hint.text = "foreground"
   e.hint.secondary = "muted"
+  -- A note's mark is a bead of it too, round but for the corner it speaks
+  -- from, and the cursor on the page a clear one.
+  e.note_mark = {
+    shape = "rect",
+    width = 13,
+    radius = { 99, 99, 99, 0 },
+    shader = "glass-selected.glsl",
+    fill = "panel/45",
+    border = { width = 1, color = "foreground/22", sides = "all" },
+    shadow = "0 3 8 0 shadow/30, 0 1 2 0 shadow/22",
+    draw = writing,
+  }
+  e.page_cursor = {
+    radius = 4,
+    shader = "glass-cursor.glsl",
+    fill = "foreground/12",
+    border = { width = 1, color = "foreground/30", sides = "all" },
+    shadow = "0 3 8 0 shadow/30, 0 1 2 0 shadow/22",
+  }
 end
 
 return theme
