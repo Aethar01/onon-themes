@@ -207,6 +207,7 @@ local theme = {
     prompt = { text = "accent" },
     cursor = { fill = "accent", width = 2, shadow = "0 0 6 0 accent" },
     input_selection = { fill = "accent/35" },
+    page_selection = { radius = 3, border = { width = 1, color = "accent/70" }, padding = { 1, 2 } },
     page_cursor = { fill = "accent/20", shadow = "0 0 6 0 accent/60" },
     -- Text fields, buttons and check boxes in plugins' views, lit in neon.
     input = { radius = 5, fill = "background/60", border = { width = 1, color = cyan .. "/50" } },

@@ -232,6 +232,7 @@ local theme = {
     prompt = { text = "accent" },
     cursor = { fill = "accent", width = 2, radius = 1 },
     input_selection = { fill = "accent/28", radius = 2 },
+    page_selection = { radius = 5, padding = { 0, 2 } },
     -- Text fields, buttons and check boxes in plugins' views; a check is
     -- an ember.
     input = { radius = 6, fill = "background/60", border = { width = 1, color = "border" } },

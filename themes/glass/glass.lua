@@ -13,8 +13,8 @@
 -- lies further in drawn out to its rim as by a lens, its colours drifting
 -- apart there, and a thin highlight along the top. The selection draws
 -- glass-selected.glsl, the same glass catching light all round its edge,
--- as notes' marks do, and the cursor on the page glass-cursor.glsl, clear
--- enough to read through.
+-- as notes' marks do. The cursor on the page draws glass-cursor.glsl and
+-- selected text glass-text.glsl, both clear enough to read through.
 -- Their fills are thinner then, tinting the shader rather than standing
 -- in for it.
 --
@@ -193,6 +193,7 @@ local theme = {
     cursor = { fill = "accent", width = 2, radius = 1 },
     input_selection = { fill = "accent/25", radius = 3 },
     page_cursor = { radius = 3, fill = "accent/35", border = { width = 1, color = "accent/60" } },
+    page_selection = { radius = 6, padding = { 1, 3 } },
     -- Text fields, buttons and check boxes in plugins' views.
     input = { radius = 10, fill = "background/40", border = { width = 1, color = "foreground/15" } },
     input_focused = { border = { width = 1, color = "accent/70" }, shadow = "0 0 0 3 accent/20" },
@@ -307,6 +308,13 @@ if onon.options.shaders then
     fill = "foreground/12",
     border = { width = 1, color = "foreground/30", sides = "all" },
     shadow = "0 3 8 0 shadow/30, 0 1 2 0 shadow/22",
+  }
+  e.page_selection = {
+    radius = 6,
+    shader = "glass-text.glsl",
+    fill = "foreground/10",
+    border = { width = 1, color = "foreground/22" },
+    padding = { 1, 3 },
   }
 end
 

@@ -156,6 +156,7 @@ local theme = {
     prompt = { text = black },
     cursor = { fill = black, width = 3 },
     input_selection = { fill = "#000000/25" },
+    page_selection = { border = { width = 1, color = "foreground" }, padding = { 1, 2 } },
     page_cursor = { fill = "foreground/15", border = { width = 1, color = "foreground" } },
     -- Text fields, buttons and check boxes in plugins' views.
     input = { radius = 0, fill = "#ffffff", border = { width = 3, color = black }, text = black, secondary = "#000000/45" },

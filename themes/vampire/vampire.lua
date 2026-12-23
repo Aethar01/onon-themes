@@ -203,6 +203,7 @@ local theme = {
     prompt = { text = "accent" },
     cursor = { fill = "accent", width = 2 },
     input_selection = { fill = "accent/35" },
+    page_selection = { radius = 4, padding = { 0, 2 } },
     -- Text fields, buttons and check boxes in plugins' views; a check is a
     -- drop of blood.
     input = { shape = gothic, fill = "background", border = { width = 1, color = "accent/40" } },
