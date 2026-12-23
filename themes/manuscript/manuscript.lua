@@ -75,6 +75,15 @@ local function underlined(canvas, box, state)
   canvas:stroke(squiggle(22, box.w - 16, box.h - 3, 1.4, 9), "accent", 1.3)
 end
 
+-- The mark of a note: a quill, its barbs parted by the shaft, and the stroke
+-- it has begun.
+local function quill(canvas, box, state)
+  canvas:fill("M98%,2% C62%,4% 28%,24% 22%,66% L30%,72% C70%,70% 92%,42% 98%,2% Z", "accent")
+  canvas:stroke("M80%,18% C58%,34% 38%,54% 27%,69%", "page/80", 0.05 * box.w)
+  canvas:stroke("M27%,68% L12%,92%", "accent", 0.09 * box.w)
+  canvas:stroke("M12%,95% C26%,88% 34%,102% 48%,94%", "accent", 0.06 * box.w)
+end
+
 -- The loader: a pen writes a line across the page, then starts it again.
 local function writing(canvas, box, state)
   local width, y = 150, box.h / 2
@@ -211,6 +220,7 @@ local theme = {
     page = { shadow = "0 1 2 0 shadow/60, 1 5 14 0 shadow/40" },
     loader = { fill = "foreground", draw = writing },
     autoscroll_marker = { fill = "#fbf5e6e0", border = { width = 1.2, color = "foreground" } },
+    note_mark = { width = 13, draw = quill },
 
     -- Tabs: the tab shown underlined by hand, as the selected row is.
     tab_bar = { fill = "status_bar", border = { width = 1, color = "border", sides = "bottom" } },

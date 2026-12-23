@@ -43,6 +43,14 @@ local function terminal_loader(canvas, box, state)
   end
 end
 
+-- The mark of a note: a terminal waiting at its prompt.
+local function prompt(canvas, box, state)
+  local w = box.w
+  canvas:default()
+  canvas:stroke("M22%,26% L46%,50% L22%,74%", "accent", 0.12 * w)
+  canvas:rect(0.54 * w, 0.66 * w, 0.26 * w, 0.12 * w, "accent")
+end
+
 local theme = {
   base = "classic",
 
@@ -150,6 +158,15 @@ local theme = {
     page = { shadow = "0 0 0 1 accent/30, 0 0 26 0 accent/12" },
     loader = { fill = "accent", draw = terminal_loader },
     autoscroll_marker = { fill = "#020603e0", border = { width = 1.5, color = "accent" } },
+    note_mark = {
+      shape = "rect",
+      radius = 0,
+      width = 10,
+      fill = "#031008",
+      border = { width = 1, color = "accent/70" },
+      shadow = "0 0 6 0 accent/45",
+      draw = prompt,
+    },
 
     -- Tabs: the tab shown in inverse video, as the selected row is.
     tab_bar = { fill = "status_bar", border = { width = 1, color = "accent/40", sides = "bottom" }, gap = 2 },

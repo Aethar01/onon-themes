@@ -81,6 +81,28 @@ local function sunset(canvas, box, state)
   end
 end
 
+-- The mark of a note: the loader's sun, small, in slices from yellow to pink.
+local function little_sun(canvas, box, state)
+  local r, n = box.w / 2, 6
+  local thick = 2 * r / n
+  for i = 0, n - 1 do
+    local top = i * thick
+    local bottom = top + thick * (1 - 0.09 * i) -- gaps widening toward the horizon
+    local path = canvas:path()
+    local steps = 6
+    for k = 0, steps do
+      local y = top + (bottom - top) * k / steps
+      local half = math.sqrt(math.max(0, r * r - (r - y) * (r - y)))
+      if k == 0 then path:move_to(r + half, y) else path:line_to(r + half, y) end
+    end
+    for k = steps, 0, -1 do
+      local y = top + (bottom - top) * k / steps
+      path:line_to(r - math.sqrt(math.max(0, r * r - (r - y) * (r - y))), y)
+    end
+    canvas:fill(path:close(), mix(sun, pink, i / (n - 1)))
+  end
+end
+
 local theme = {
   base = "moss",
 
@@ -214,6 +236,7 @@ local theme = {
     page = { shadow = "0 0 24 2 accent/25, 0 0 60 10 " .. cyan .. "/10" },
     loader = { fill = "accent", draw = sunset },
     autoscroll_marker = { fill = "#1d0b3de0", border = { width = 1.5, color = "accent" } },
+    note_mark = { width = 11, draw = little_sun },
 
     -- Tabs: neon pills floating over the page, as the status bar's are, the
     -- tab shown lit up.

@@ -88,6 +88,26 @@ local function beating_heart(canvas, box, state)
   end
 end
 
+-- The mark of a note: the speech box of an RPG, three dots in it.
+local speech = {
+  "011111110",
+  "100000001",
+  "100000001",
+  "101010101",
+  "100000001",
+  "100000001",
+  "011011110",
+  "010100000",
+  "011000000",
+}
+local speech_inside = { "0", "01111111", "01111111", "01111111", "01111111", "01111111", "000100000", "001" }
+
+local function speech_box(canvas, box, state)
+  local p = box.w / 9
+  sprite(canvas, speech_inside, 0, 0, p, lightest)
+  sprite(canvas, speech, 0, 0, p, darkest)
+end
+
 local theme = {
   base = "classic",
 
@@ -216,6 +236,7 @@ local theme = {
     page = { shadow = "4 4 0 0 " .. dark },
     loader = { fill = darkest, draw = beating_heart },
     autoscroll_marker = { fill = lightest, border = { width = 3, color = darkest } },
+    note_mark = { width = 11, draw = speech_box },
 
     -- Tabs: pixel buttons floating over the page, as the status bar's are,
     -- the tab shown pressed in, as a focused button is.

@@ -48,6 +48,14 @@ local function orbit(canvas, box, state)
   end
 end
 
+-- The mark of a note: a bubble of tinted glass, light caught along its top.
+local bubble = "M50%,0 C78%,0 100%,18% 100%,43% C100%,68% 78%,86% 50%,86% C44%,86% 39%,85% 34%,84% L12%,100% L15%,75% C6%,67% 0,56% 0,43% C0,18% 22%,0 50%,0 Z"
+
+local function glint(canvas, box, state)
+  canvas:default()
+  canvas:fill("M50%,9% C68%,9% 82%,18% 86%,31% C76%,23% 64%,20% 50%,20% C36%,20% 24%,23% 14%,31% C18%,18% 32%,9% 50%,9% Z", "#ffffff/60")
+end
+
 -- The glass's one motion: how everything moves, and how far what a choice
 -- moves stretches; and so how panes come, a bubble of glass, and go.
 local move = "380ms spring(260, 27)"
@@ -204,6 +212,7 @@ local theme = {
     page = { shadow = "0 12 32 0 shadow/45, 0 1 3 0 shadow/35" },
     loader = { fill = "accent", draw = orbit },
     autoscroll_marker = { fill = "panel/80", border = { width = 1, color = "foreground/30" } },
+    note_mark = { shape = bubble, width = 11, fill = "accent/72", shadow = "0 1 3 0 shadow/40", draw = glint },
 
     -- Tabs: frosted pills floating over the page, as the status bar's are,
     -- the tab shown only by its name, in bold.

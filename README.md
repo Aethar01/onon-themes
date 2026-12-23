@@ -82,14 +82,14 @@ Each theme doubles as a worked example of part of onon's theme API (its header c
 
 | Theme | `:colors alt` | Theme features demonstrated |
 |---|---|---|
-| [`brutalist`](./themes/brutalist/brutalist.lua) | Full inversion, pages included | Unblurred offset shadows, per-side borders, fixed vs palette colours, stepping motion, halftone shader |
-| [`forest-rain`](./themes/forest-rain/forest-rain.lua) | Dark pages read by the fire | Animated raindrop window shader, leaf-cut SVG hints, `canvas:path()` raindrops & puddle loader, falling motion |
-| [`gameboy`](./themes/gameboy/gameboy.lua) | Pages on the 4-green LCD | Fixed 4-colour palette, Lua shape functions for pixel corners, bitmap pixel-art loader, ordered-dither shader |
-| [`glass`](./themes/glass/glass.lua) | Frosted night glass | Translucent fills, shared spring & stretch motion, reduced-motion crossfades, lens-refraction & bead selection shaders |
-| [`manuscript`](./themes/manuscript/manuscript.lua) | Sepia lamplight pages | Lua-computed torn edges, strokes, serif font styling, wiping underline selection, vellum fibre shader |
-| [`phosphor`](./themes/phosphor/phosphor.lua) | Pages burned into phosphor green | Monospace fonts, block cursor element, `canvas:text` draw functions, motion disabled, CRT bloom & flicker shader |
-| [`synthwave`](./themes/synthwave/synthwave.lua) | Cyan accent on violet pages | Layered neon shadows, Lua-mixed gradient rules, overshooting bezier & spring easings, animated sunset loader, VHS shader |
-| [`vampire`](./themes/vampire/vampire.lua) | Parchment ink on near-black | Custom SVG path shapes (gothic panels, coffin pills, fanged hints), glowing shadows, dripping ribbon & bleeding loader, heartbeat shader |
+| [`brutalist`](./themes/brutalist/brutalist.lua) | Full inversion, pages included | Unblurred offset shadows, per-side borders, fixed vs palette colours, a stamped note mark, stepping motion, halftone shader |
+| [`forest-rain`](./themes/forest-rain/forest-rain.lua) | Dark pages read by the fire | Animated raindrop window shader, leaf-cut SVG hints, `canvas:path()` raindrops, puddle loader & fallen-leaf note mark, falling motion |
+| [`gameboy`](./themes/gameboy/gameboy.lua) | Pages on the 4-green LCD | Fixed 4-colour palette, Lua shape functions for pixel corners, bitmap pixel-art loader & speech-box note mark, ordered-dither shader |
+| [`glass`](./themes/glass/glass.lua) | Frosted night glass | Translucent fills, shared spring & stretch motion, reduced-motion crossfades, a glass bubble for notes, lens-refraction & bead selection shaders |
+| [`manuscript`](./themes/manuscript/manuscript.lua) | Sepia lamplight pages | Lua-computed torn edges, strokes, a quill for notes, serif font styling, wiping underline selection, vellum fibre shader |
+| [`phosphor`](./themes/phosphor/phosphor.lua) | Pages burned into phosphor green | Monospace fonts, block cursor element, `canvas:text` draw functions, a terminal prompt for notes, motion disabled, CRT bloom & flicker shader |
+| [`synthwave`](./themes/synthwave/synthwave.lua) | Cyan accent on violet pages | Layered neon shadows, Lua-mixed gradient rules, overshooting bezier & spring easings, animated sunset loader & a little sun for notes, VHS shader |
+| [`vampire`](./themes/vampire/vampire.lua) | Parchment ink on near-black | Custom SVG path shapes (gothic panels, coffin pills, fanged hints), glowing shadows, dripping ribbon, bleeding loader & blood-drop note mark, heartbeat shader |
 
 ## Installation
 

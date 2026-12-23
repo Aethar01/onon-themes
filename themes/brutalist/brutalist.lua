@@ -43,6 +43,17 @@ local function stamping(canvas, box, state)
   end
 end
 
+-- The mark of a note: a yellow block over its hard shadow, with two black
+-- lines of writing.
+local function memo(canvas, box, state)
+  local u = box.w / 10
+  canvas:rect(2 * u, 2 * u, 8 * u, 8 * u, "border")
+  canvas:rect(0, 0, 8.6 * u, 8.6 * u, black)
+  canvas:rect(1.2 * u, 1.2 * u, 6.2 * u, 6.2 * u, yellow)
+  canvas:rect(2.4 * u, 2.6 * u, 3.8 * u, 1.2 * u, black)
+  canvas:rect(2.4 * u, 4.8 * u, 2.4 * u, 1.2 * u, black)
+end
+
 local theme = {
   base = "classic",
 
@@ -174,6 +185,7 @@ local theme = {
     page = { border = { width = 2, color = "border" }, shadow = "7 7 0 0 border" },
     loader = { fill = "border", draw = stamping },
     autoscroll_marker = { fill = yellow, border = { width = 3, color = black } },
+    note_mark = { width = 11, draw = memo },
 
     -- Tabs: blocks floating over the page, as the status bar's are, the
     -- tab shown in yellow.

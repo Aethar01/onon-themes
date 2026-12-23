@@ -96,6 +96,26 @@ local function puddle(canvas, box, state)
   end
 end
 
+-- The mark of a note: a leaf come down on the page, its veins cut into it.
+local function fallen_leaf(canvas, box, state)
+  local w = box.w
+  local function at(x, y) return x * w, y * w end
+  local function curve(path, ax, ay, bx, by, x, y)
+    local x1, y1 = at(ax, ay)
+    local x2, y2 = at(bx, by)
+    return path:cubic_to(x1, y1, x2, y2, at(x, y))
+  end
+  local blade = canvas:path():move_to(at(0.96, 0.04))
+  blade = curve(blade, 1.04, 0.5, 0.78, 0.92, 0.24, 0.80)
+  blade = curve(blade, 0.02, 0.36, 0.42, 0.02, 0.96, 0.04)
+  canvas:fill(blade:close(), "accent")
+  canvas:stroke(canvas:path():move_to(at(0.04, 0.98)):line_to(at(0.30, 0.72)), "accent", 0.1 * w)
+  local vein = canvas:path():move_to(at(0.30, 0.72)):line_to(at(0.78, 0.22))
+    :move_to(at(0.46, 0.55)):line_to(at(0.46, 0.32))
+    :move_to(at(0.46, 0.55)):line_to(at(0.70, 0.56))
+  canvas:stroke(vein, "hint_foreground/55", 0.06 * w)
+end
+
 -- Link hints are cut as leaves, round at two corners and pointed at two.
 local leaf = "M8,0 H100% V100%-8 Q100%,100% 100%-8,100% H0 V8 Q0,0 8,0 Z"
 
@@ -242,6 +262,7 @@ local theme = {
     page = { shadow = "0 0 40 0 #e39a4c/8, 0 10 28 0 shadow/60" },
     loader = { fill = "accent", draw = puddle },
     autoscroll_marker = { fill = "#1a221be0", border = { width = 1.2, color = "accent" } },
+    note_mark = { width = 11, draw = fallen_leaf },
 
     -- Tabs: pills floating over the page, as the status bar's is, the tab
     -- shown lit by an ember beneath it.
