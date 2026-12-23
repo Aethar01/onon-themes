@@ -12,7 +12,9 @@
 -- glass.glsl, beside this file: what is behind each pane, softened, what
 -- lies further in drawn out to its rim as by a lens, its colours drifting
 -- apart there, and a thin highlight along the top. The selection draws
--- glass-selected.glsl, the same glass catching light all round its edge.
+-- glass-selected.glsl, the same glass catching light all round its edge,
+-- as notes' marks do. The cursor on the page draws glass-cursor.glsl and
+-- selected text glass-text.glsl, both clear enough to read through.
 -- Their fills are thinner then, tinting the shader rather than standing
 -- in for it.
 --
@@ -46,6 +48,22 @@ local function orbit(canvas, box, state)
     local x, y = cx + r * math.cos(a), cy + r * math.sin(a)
     canvas:rect(x - size / 2, y - size / 2, size, size, "accent/" .. math.floor(35 + 60 * glow), size / 2)
   end
+end
+
+-- The mark of a note: a bubble of tinted glass, light caught along its top.
+local bubble = "M50%,0 C78%,0 100%,18% 100%,43% C100%,68% 78%,86% 50%,86% C44%,86% 39%,85% 34%,84% L12%,100% L15%,75% C6%,67% 0,56% 0,43% C0,18% 22%,0 50%,0 Z"
+
+local function glint(canvas, box, state)
+  canvas:default()
+  canvas:fill("M50%,9% C68%,9% 82%,18% 86%,31% C76%,23% 64%,20% 50%,20% C36%,20% 24%,23% 14%,31% C18%,18% 32%,9% 50%,9% Z", "#ffffff/60")
+end
+
+-- The mark with shaders on, a bead of glass: lines of writing in it.
+local function writing(canvas, box, state)
+  canvas:default()
+  local h = math.max(1, box.h * 0.09)
+  canvas:rect(box.w * 0.27, box.h * 0.36, box.w * 0.46, h, "foreground/75", h / 2)
+  canvas:rect(box.w * 0.27, box.h * 0.55, box.w * 0.30, h, "foreground/75", h / 2)
 end
 
 -- The glass's one motion: how everything moves, and how far what a choice
@@ -174,6 +192,8 @@ local theme = {
     prompt = { text = "accent" },
     cursor = { fill = "accent", width = 2, radius = 1 },
     input_selection = { fill = "accent/25", radius = 3 },
+    page_cursor = { radius = 3, fill = "accent/35", border = { width = 1, color = "accent/60" } },
+    page_selection = { radius = 6, padding = { 1, 3 } },
     -- Text fields, buttons and check boxes in plugins' views.
     input = { radius = 10, fill = "background/40", border = { width = 1, color = "foreground/15" } },
     input_focused = { border = { width = 1, color = "accent/70" }, shadow = "0 0 0 3 accent/20" },
@@ -204,6 +224,7 @@ local theme = {
     page = { shadow = "0 12 32 0 shadow/45, 0 1 3 0 shadow/35" },
     loader = { fill = "accent", draw = orbit },
     autoscroll_marker = { fill = "panel/80", border = { width = 1, color = "foreground/30" } },
+    note_mark = { shape = bubble, width = 11, fill = "accent/72", shadow = "0 1 3 0 shadow/40", draw = glint },
 
     -- Tabs: frosted pills floating over the page, as the status bar's are,
     -- the tab shown only by its name, in bold.
@@ -269,6 +290,32 @@ if onon.options.shaders then
   e.hint.shadow = "0 4 12 0 shadow/25, 0 1 3 0 shadow/18"
   e.hint.text = "foreground"
   e.hint.secondary = "muted"
+  -- A note's mark is a bead of it too, round but for the corner it speaks
+  -- from, and the cursor on the page a clear one.
+  e.note_mark = {
+    shape = "rect",
+    width = 13,
+    radius = { 99, 99, 99, 0 },
+    shader = "glass-selected.glsl",
+    fill = "panel/45",
+    border = { width = 1, color = "foreground/22", sides = "all" },
+    shadow = "0 3 8 0 shadow/30, 0 1 2 0 shadow/22",
+    draw = writing,
+  }
+  e.page_cursor = {
+    radius = 4,
+    shader = "glass-cursor.glsl",
+    fill = "foreground/12",
+    border = { width = 1, color = "foreground/30", sides = "all" },
+    shadow = "0 3 8 0 shadow/30, 0 1 2 0 shadow/22",
+  }
+  e.page_selection = {
+    radius = 6,
+    shader = "glass-text.glsl",
+    fill = "foreground/10",
+    border = { width = 1, color = "foreground/22" },
+    padding = { 1, 3 },
+  }
 end
 
 return theme

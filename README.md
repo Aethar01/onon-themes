@@ -40,7 +40,7 @@ Eight themes exploring palettes, Lua shape functions, custom draw hooks, liquid 
     <td width="50%" align="center" valign="top">
       <img src="https://ononreader.com/screenshots/themes/glass.png" alt="glass theme on the EHT M87* paper" width="100%" />
       <br />
-      <sub><strong><a href="./themes/glass/glass.lua">glass</a></strong> · <a href="./themes/glass/glass.glsl">shader</a> · <a href="./themes/glass/glass-selected.glsl">selection shader</a><br />Frosted, translucent panes with lens-bent rims, a rim-lit bead of glass for the selection and liquid spring motion. <code>:colors alt</code> shifts to night glass.</sub>
+      <sub><strong><a href="./themes/glass/glass.lua">glass</a></strong> · <a href="./themes/glass/glass.glsl">shader</a> · <a href="./themes/glass/glass-selected.glsl">selection shader</a> · <a href="./themes/glass/glass-cursor.glsl">cursor shader</a> · <a href="./themes/glass/glass-text.glsl">selected text shader</a><br />Frosted, translucent panes with lens-bent rims, a rim-lit bead of glass for the selection and liquid spring motion. <code>:colors alt</code> shifts to night glass.</sub>
     </td>
   </tr>
   <tr>
@@ -64,7 +64,7 @@ Eight themes exploring palettes, Lua shape functions, custom draw hooks, liquid 
     <td width="50%" align="center" valign="top">
       <img src="https://ononreader.com/screenshots/themes/vampire.png" alt="vampire theme in alternate crypt-dark colours on the EHT M87* paper" width="100%" />
       <br />
-      <sub><strong><a href="./themes/vampire/vampire.lua">vampire</a></strong> · <a href="./themes/vampire/vampire.glsl">shader</a><br />Blood on black with gothic panels, coffin status pills and tabs, a dripping selection ribbon and a heartbeat blood-seep shader. Shown in <code>:colors alt</code>.</sub>
+      <sub><strong><a href="./themes/vampire/vampire.lua">vampire</a></strong> · <a href="./themes/vampire/vampire.glsl">shader</a><br />Blood on black with gothic panels, coffin status pills and tabs, a blood-drop note mark and a heartbeat blood-seep shader. Shown in <code>:colors alt</code>.</sub>
     </td>
   </tr>
 </table>
@@ -82,18 +82,18 @@ Each theme doubles as a worked example of part of onon's theme API (its header c
 
 | Theme | `:colors alt` | Theme features demonstrated |
 |---|---|---|
-| [`brutalist`](./themes/brutalist/brutalist.lua) | Full inversion, pages included | Unblurred offset shadows, per-side borders, fixed vs palette colours, stepping motion, halftone shader |
-| [`forest-rain`](./themes/forest-rain/forest-rain.lua) | Dark pages read by the fire | Animated raindrop window shader, leaf-cut SVG hints, `canvas:path()` raindrops & puddle loader, falling motion |
-| [`gameboy`](./themes/gameboy/gameboy.lua) | Pages on the 4-green LCD | Fixed 4-colour palette, Lua shape functions for pixel corners, bitmap pixel-art loader, ordered-dither shader |
-| [`glass`](./themes/glass/glass.lua) | Frosted night glass | Translucent fills, shared spring & stretch motion, reduced-motion crossfades, lens-refraction & bead selection shaders |
-| [`manuscript`](./themes/manuscript/manuscript.lua) | Sepia lamplight pages | Lua-computed torn edges, strokes, serif font styling, wiping underline selection, vellum fibre shader |
-| [`phosphor`](./themes/phosphor/phosphor.lua) | Pages burned into phosphor green | Monospace fonts, block cursor element, `canvas:text` draw functions, motion disabled, CRT bloom & flicker shader |
-| [`synthwave`](./themes/synthwave/synthwave.lua) | Cyan accent on violet pages | Layered neon shadows, Lua-mixed gradient rules, overshooting bezier & spring easings, animated sunset loader, VHS shader |
-| [`vampire`](./themes/vampire/vampire.lua) | Parchment ink on near-black | Custom SVG path shapes (gothic panels, coffin pills, fanged hints), glowing shadows, dripping ribbon & bleeding loader, heartbeat shader |
+| [`brutalist`](./themes/brutalist/brutalist.lua) | Full inversion, pages included | Unblurred offset shadows, per-side borders, fixed vs palette colours, a stamped note mark, stepping motion, halftone shader |
+| [`forest-rain`](./themes/forest-rain/forest-rain.lua) | Dark pages read by the fire | Animated raindrop window shader, leaf-cut SVG hints, `canvas:path()` raindrops, puddle loader & fallen-leaf note mark, falling motion |
+| [`gameboy`](./themes/gameboy/gameboy.lua) | Pages on the 4-green LCD | Fixed 4-colour palette, Lua shape functions for pixel corners, bitmap pixel-art loader & speech-box note mark, ordered-dither shader |
+| [`glass`](./themes/glass/glass.lua) | Frosted night glass | Translucent fills, shared spring & stretch motion, reduced-motion crossfades, a glass bubble for notes, lens-refraction, bead selection, clear cursor & selected text shaders |
+| [`manuscript`](./themes/manuscript/manuscript.lua) | Sepia lamplight pages | Lua-computed torn edges, strokes, a quill for notes, serif font styling, wiping underline selection, vellum fibre shader |
+| [`phosphor`](./themes/phosphor/phosphor.lua) | Pages burned into phosphor green | Monospace fonts, block cursor element, `canvas:text` draw functions, a terminal prompt for notes, motion disabled, CRT bloom & flicker shader |
+| [`synthwave`](./themes/synthwave/synthwave.lua) | Cyan accent on violet pages | Layered neon shadows, Lua-mixed gradient rules, overshooting bezier & spring easings, animated sunset loader & a little sun for notes, VHS shader |
+| [`vampire`](./themes/vampire/vampire.lua) | Parchment ink on near-black | Custom SVG path shapes (gothic panels, coffin pills, fanged hints), glowing shadows, a title rule that thins out & blood-drop note mark, heartbeat shader |
 
 ## Installation
 
-These themes require **onon 0.14.19** (or latest `main`), which adds theme subdirectories, shader detection, tab/hover/document/stretch/press motion and `link_preview` padding.
+These themes require **onon 0.15.0** or later, which adds the note icons, page cursor and selection styles they use.
 
 <details open>
 <summary><strong>Linux &amp; macOS</strong></summary>
@@ -134,7 +134,7 @@ Toggle each theme's alternate colour mode with `Ctrl-R` (or `:colors alt`).
 
 ### Experimental GLSL shaders
 
-Every theme includes a matching `.glsl` shader for its menus, status pill, tabs and link previews (`glass` adds a second shader for its selected row and tab). Shaders are experimental in onon — enable them in `config.lua` and restart:
+Every theme includes a matching `.glsl` shader for its menus, status pill, tabs and link previews (`glass` adds one for its selected row and tab, link hints and note marks, and one each for the cursor and selected text on the page). Shaders are experimental in onon — enable them in `config.lua` and restart:
 
 ```lua
 onon.options.shaders = true
