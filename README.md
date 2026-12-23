@@ -64,7 +64,7 @@ Eight themes exploring palettes, Lua shape functions, custom draw hooks, liquid 
     <td width="50%" align="center" valign="top">
       <img src="https://ononreader.com/screenshots/themes/vampire.png" alt="vampire theme in alternate crypt-dark colours on the EHT M87* paper" width="100%" />
       <br />
-      <sub><strong><a href="./themes/vampire/vampire.lua">vampire</a></strong> · <a href="./themes/vampire/vampire.glsl">shader</a><br />Blood on black with gothic panels, coffin status pills and tabs, a dripping selection ribbon and a heartbeat blood-seep shader. Shown in <code>:colors alt</code>.</sub>
+      <sub><strong><a href="./themes/vampire/vampire.lua">vampire</a></strong> · <a href="./themes/vampire/vampire.glsl">shader</a><br />Blood on black with gothic panels, coffin status pills and tabs, a blood-drop note mark and a heartbeat blood-seep shader. Shown in <code>:colors alt</code>.</sub>
     </td>
   </tr>
 </table>
@@ -89,7 +89,7 @@ Each theme doubles as a worked example of part of onon's theme API (its header c
 | [`manuscript`](./themes/manuscript/manuscript.lua) | Sepia lamplight pages | Lua-computed torn edges, strokes, a quill for notes, serif font styling, wiping underline selection, vellum fibre shader |
 | [`phosphor`](./themes/phosphor/phosphor.lua) | Pages burned into phosphor green | Monospace fonts, block cursor element, `canvas:text` draw functions, a terminal prompt for notes, motion disabled, CRT bloom & flicker shader |
 | [`synthwave`](./themes/synthwave/synthwave.lua) | Cyan accent on violet pages | Layered neon shadows, Lua-mixed gradient rules, overshooting bezier & spring easings, animated sunset loader & a little sun for notes, VHS shader |
-| [`vampire`](./themes/vampire/vampire.lua) | Parchment ink on near-black | Custom SVG path shapes (gothic panels, coffin pills, fanged hints), glowing shadows, dripping ribbon, bleeding loader & blood-drop note mark, heartbeat shader |
+| [`vampire`](./themes/vampire/vampire.lua) | Parchment ink on near-black | Custom SVG path shapes (gothic panels, coffin pills, fanged hints), glowing shadows, a title rule that thins out & blood-drop note mark, heartbeat shader |
 
 ## Installation
 

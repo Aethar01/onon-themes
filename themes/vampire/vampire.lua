@@ -3,7 +3,7 @@
 -- Blood on black, with a crypt-dark alternate mode (:colors alt) that turns
 -- pages to parchment-pale ink on near-black. Showcases palettes, element
 -- shapes (gothic panels, coffin status pills, fanged link hints), glowing
--- shadows, draw functions (a dripping selection ribbon, a bleeding loader)
+-- shadows, draw functions (a rule that thins out, a drop of blood for notes)
 -- and motion.
 --
 -- With onon.options.shaders = true, the menus, status pill, tabs and link
@@ -30,55 +30,13 @@ local function drop(path, cx, cy, r)
     :close()
 end
 
-local function ease_in(t) return t * t * t end
-
 -- Draw functions --------------------------------------------------------------
 
--- The selected row: its wash of colour, then a ribbon down its left edge
--- that runs on past the bottom in a single drip.
-local function bleeding_ribbon(canvas, box, state)
-  canvas:default()
-  canvas:fill("M0,0 H3 V100%-1 C3,100%+3 4.5,100%+4 1.5,100%+8 C-1.5,100%+4 0,100%+3 0,100%-1 Z", "accent")
-end
-
--- A menu's title, underlined by a rule that thins out toward the right, with
--- a drop hanging from its middle.
-local function dripping_rule(canvas, box, state)
+-- A menu's title, underlined by a rule that thins out toward the right.
+local function thinning_rule(canvas, box, state)
   canvas:default()
   local y = box.h - 1
   canvas:fill(fmt("M14,%f H%f L%f,%f H14 Z", y - 1, box.w - 14, box.w - 40, y, y), "accent/70")
-  canvas:fill(drop(canvas:path(), 22, y + 5, 2.2), "accent")
-end
-
--- The tab shown: a drop of blood running from the lid of its coffin.
-local function bleeding_tab(canvas, box, state)
-  canvas:default()
-  canvas:fill(drop(canvas:path(), 22, 5, 1.8), "accent")
-end
-
--- The loader, shown on a page still rendering: three drips swell at the top
--- of the page's middle, let go and fall, each in its turn.
-local function bleeding_loader(canvas, box, state)
-  local cx, top = box.w / 2, box.h / 2 - 34
-  local period, fall = 1.6, 56
-  for i = -1, 1 do
-    local x = cx + i * 18
-    local p = (state.time / period + (i + 1) / 3) % 1
-    if p < 0.6 then
-      -- the drip swells, hanging from its thread
-      local t = ease_in(p / 0.6)
-      local len, r = 4 + 14 * t, 1.5 + 2.5 * t
-      canvas:rect(x - 1, top, 2, len, "accent/80", 1)
-      canvas:fill(drop(canvas:path(), x, top + len + r, r), "accent")
-    else
-      -- it falls and fades; the thread draws back up
-      local t = (p - 0.6) / 0.4
-      local y = top + 18 + 4 + fall * t * t
-      canvas:rect(x - 1, top, 2, 4 * (1 - t) + 1, "accent/80", 1)
-      canvas:fill(drop(canvas:path(), x, y, 4), fmt("accent/%d", math.floor(100 * (1 - t))))
-    end
-  end
-  canvas:rect(cx - 30, top - 2, 60, 2, "accent/60", 1)
 end
 
 -- The mark of a note: a drop of blood, wet with light.
@@ -171,16 +129,15 @@ local theme = {
       text = "foreground",
       secondary = "accent",
       padding = { 7, 16, 9, 16 },
-      draw = dripping_rule,
+      draw = thinning_rule,
     },
     row = { padding = { 4, 16 } },
     row_selected = {
       fill = "accent/18",
-      border = { width = 0 },
+      border = { width = 3, color = "accent", sides = "left" },
       text = "#ffffff",
       secondary = "foreground",
       padding = { 4, 16 },
-      draw = bleeding_ribbon,
     },
     heading = { text = "accent", bold = true },
     button = { radius = 0, shape = gothic, border = { width = 1, color = "accent/60" } },
@@ -204,8 +161,7 @@ local theme = {
     cursor = { fill = "accent", width = 2 },
     input_selection = { fill = "accent/35" },
     page_selection = { radius = 4, padding = { 0, 2 } },
-    -- Text fields, buttons and check boxes in plugins' views; a check is a
-    -- drop of blood.
+    -- Text fields, buttons and check boxes in plugins' views.
     input = { shape = gothic, fill = "background", border = { width = 1, color = "accent/40" } },
     input_focused = { border = { width = 1, color = "accent" }, shadow = "0 0 12 0 #8a0a1f/50" },
     button_focused = { fill = "accent/25", text = "#ffffff" },
@@ -232,12 +188,12 @@ local theme = {
       padding = 8,
     },
     page = { shadow = "0 0 0 1 #000000/50, 0 10 30 0 #4a000c/45" },
-    loader = { fill = "accent", draw = bleeding_loader },
+    loader = { fill = "accent" },
     autoscroll_marker = { fill = "#170c0fe0", border = { width = 1.5, color = "accent" } },
     note_mark = { width = 11, draw = blood_drop },
 
     -- Tabs: coffins floating over the page, as the status bar's are, the
-    -- tab shown glowing, with blood running from its lid.
+    -- tab shown glowing.
     tab_bar = { margin = { 12, 14, 0, 14 }, gap = 10 },
     tab = {
       shape = coffin_tab,
@@ -250,7 +206,6 @@ local theme = {
       border = { width = 1, color = "accent/60", sides = "all" },
       shadow = "0 0 14 0 #8a0a1f/40, 0 4 12 shadow",
       text = "#ffffff",
-      draw = bleeding_tab,
     },
 
     title_bar = { fill = "status_bar" },
